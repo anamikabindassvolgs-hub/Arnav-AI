@@ -1,0 +1,26 @@
+import random
+
+# Hindi responses
+responses = {
+    "नमस्ते": ["नमस्ते! कैसे हैं आप?", "नमस्ते! मैं ठीक हूँ, धन्यवाद।", "नमस्ते! मैं आपकी क्या मदद कर सकता हूँ?"],
+    "कैसे हो": ["मैं ठीक हूँ, धन्यवाद!", "मैं अच्छा हूँ, धन्यवाद!", "मैं बस एक चैटबॉट हूँ, मेरे पास भावनाएँ नहीं हैं, लेकिन धन्यवाद!"],
+    "default": ["मुझे समझ नहीं आया।", "क्या आप कृपया दोबारा कह सकते हैं?", "मुझे नहीं पता कि आपका क्या मतलब है।"]
+}
+
+def get_response(user_input):
+    user_input = user_input.lower()
+    if "नमस्ते" in user_input:
+        return random.choice(responses["नमस्ते"])
+    elif "कैसे हो" in user_input:
+        return random.choice(responses["कैसे हो"])
+    else:
+        return random.choice(responses["default"])
+
+print("अर्नव AI: नमस्ते! मैं अर्नव AI हूँ। मैं आपकी क्या मदद कर सकता हूँ?")
+
+while True:
+    user_input = input("आप: ")
+    if user_input.lower() == "quit":
+        print("अर्नव AI: अलविदा! आपका दिन शुभ हो!")
+        break
+    response
